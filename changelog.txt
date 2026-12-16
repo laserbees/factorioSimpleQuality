@@ -1,0 +1,11 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 2026-12-16
+  Features:
+    - Fewer quality tiers: normal, rare and legendary by default.
+    - Rare and legendary unlock with the Quality module research.
+    - Quality chance multiplier, tier-skip chance, no quality module speed penalty.
+    - Recycler return rate and an early recycler before Fulgora.
+    - Legendary strength setting.
+    - Research cost, lab, crafting, mining and hand crafting speed multipliers.
+    - Casual, Generous, Vanilla and Custom presets.

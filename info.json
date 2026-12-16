@@ -1,0 +1,9 @@
+{
+  "name": "simple-quality",
+  "version": "0.1.0",
+  "title": "Simple Quality",
+  "author": "laserbees",
+  "factorio_version": "2.1",
+  "description": "Fewer quality tiers (normal, rare, legendary), legendary unlocked early, better quality odds, stronger legendary, and optional faster progression. Every change is a startup setting with presets.",
+  "dependencies": ["base >= 2.1.0", "quality >= 2.1.0", "space-age >= 2.1.0", "recycler >= 2.1.0"]
+}
