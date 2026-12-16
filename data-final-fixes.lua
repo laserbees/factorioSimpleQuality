@@ -226,6 +226,17 @@ if get("early-recycler") then
 end
 
 -------------------------------------------------------------------------------
+-- Biolab
+-------------------------------------------------------------------------------
+
+-- Each quality has a science_pack_drain_multiplier (rare 0.98, legendary 0.95),
+-- but a lab only uses it when uses_quality_drain_modifier is set. Turn it on
+-- for the biolab so higher quality biolabs use fewer science packs.
+if get("biolab-quality-drain") and data.raw.lab.biolab then
+  data.raw.lab.biolab.uses_quality_drain_modifier = true
+end
+
+-------------------------------------------------------------------------------
 -- Progression
 -------------------------------------------------------------------------------
 

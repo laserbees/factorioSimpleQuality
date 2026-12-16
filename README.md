@@ -7,7 +7,8 @@ A Factorio 2.1 + Space Age mod that makes quality quicker to get into and more r
 | Setting | Vanilla | Casual | Generous |
 | --- | --- | --- | --- |
 | Tiers kept | All five | Normal, rare, legendary | Normal, rare, legendary |
-| Rare and legendary unlock with | Separate late research | Quality module research | Quality module research |
+| Rare unlocks with | Quality module research | Quality module research | Quality module research |
+| Legendary unlocks with | Legendary quality research | Legendary quality research (no epic step) | Legendary quality research (no epic step) |
 | Quality chance multiplier | 1x | 2x | 3x |
 | Tier-skip chance | 10% | 25% | 40% |
 | Built-in quality on crafting machines | 0% | 0% | 1% |
@@ -15,6 +16,7 @@ A Factorio 2.1 + Space Age mod that makes quality quicker to get into and more r
 | Recycler return | 25% | 50% | 75% |
 | Recycler before Fulgora | No | Yes | Yes |
 | Legendary strength | 2.5x | 3x | 3.5x |
+| Biolab quality saves science | No | Yes | Yes |
 | Research cost | 1x | 0.5x | 0.25x |
 | Lab speed | 1x | 2x | 4x |
 | Crafting machine speed | 1x | 1.5x | 2x |

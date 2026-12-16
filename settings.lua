@@ -32,6 +32,7 @@ data:extend({
   int("recycler-return", "b-g", 1, 75),
   bool("early-recycler", "b-h"),
   double("legendary-strength", "b-i", 1, 10),
+  bool("biolab-quality-drain", "b-j"),
 
   double("research-cost-multiplier", "c-a", 0.01, 10),
   double("lab-speed-multiplier", "c-b", 0.1, 100),

@@ -3,7 +3,8 @@ Version: 0.1.0
 Date: 2026-12-16
   Features:
     - Fewer quality tiers: normal, rare and legendary by default.
-    - Rare and legendary unlock with the Quality module research.
+    - Rare unlocks with the Quality module research; legendary stays at its own research, with the epic step removed. Optional setting to unlock legendary early.
+    - Biolab quality reduces science pack use.
     - Quality chance multiplier, tier-skip chance, no quality module speed penalty.
     - Recycler return rate and an early recycler before Fulgora.
     - Legendary strength setting.
