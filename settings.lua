@@ -23,7 +23,6 @@ data:extend({
     default_value = defaults["tiers"],
     allowed_values = { "normal-rare-legendary", "normal-legendary", "all" }, order = "a-a" },
   bool("early-unlock", "a-b"),
-  bool("early-recycler", "a-c"),
 
   -- Getting quality
   double("quality-chance-multiplier", "b-a", 0.1, 20),
@@ -45,5 +44,4 @@ data:extend({
   bool("biolab-quality-drain", "d-a"),
   double("rare-science-drain", "d-b", 0.01, 1),
   double("legendary-science-drain", "d-c", 0.01, 1),
-  double("research-cost-multiplier", "d-d", 0.01, 10),
 })

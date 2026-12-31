@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.3.1
+Date: 2026-12-31
+  Changes:
+    - Removed the research cost multiplier. Research costs are vanilla.
+    - Removed the early recycler. The recycler's research and placement are vanilla.
+---------------------------------------------------------------------------------------------------
 Version: 0.3.0
 Date: 2026-12-31
   Changes:

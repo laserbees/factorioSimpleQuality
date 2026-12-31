@@ -12,7 +12,6 @@ config.defaults = {
   ["tier-skip-chance"] = 0,                -- always exactly one tier up
   ["base-quality"] = 0,
   ["no-quality-speed-penalty"] = true,
-  ["early-recycler"] = true,
   ["biolab-quality-drain"] = true,
   ["rare-strength"] = 2,
   ["legendary-strength"] = 4,
@@ -24,7 +23,6 @@ config.defaults = {
   ["legendary-accumulator"] = 10,
   ["rare-science-drain"] = 0.6,
   ["legendary-science-drain"] = 0.25,
-  ["research-cost-multiplier"] = 0.1,
 }
 
 function config.get(name)

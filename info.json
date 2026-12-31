@@ -1,9 +1,9 @@
 {
   "name": "simple-quality",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "title": "Simple Quality",
   "author": "laserbees",
   "factorio_version": "2.1",
-  "description": "Fewer quality tiers (normal, rare, legendary), guaranteed one-tier quality upgrades, stronger rare and legendary items, and cheaper research. Every change is its own startup setting.",
+  "description": "Fewer quality tiers (normal, rare, legendary), guaranteed one-tier quality upgrades, stronger rare and legendary items. Every change is its own startup setting.",
   "dependencies": ["base >= 2.1.0", "quality >= 2.1.0", "space-age >= 2.1.0", "recycler >= 2.1.0"]
 }

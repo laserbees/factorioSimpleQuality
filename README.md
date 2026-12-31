@@ -10,7 +10,6 @@ Every change is its own startup setting (Settings > Mod settings > Startup). Eac
 | --- | --- | --- |
 | Quality tiers | Normal, rare, legendary | All five |
 | Unlock legendary with the first quality research | Off (legendary keeps its own research, without the epic step) | Off |
-| Recycler available before Fulgora | On (return stays 25%) | Off |
 | Quality module chance multiplier | 10 (quality module 3 = 25%, four of them = 100%) | 1 |
 | Tier-skip chance | 0% (always exactly one tier up) | 10% |
 | Remove quality module speed penalty | On | Off (-5% each) |
@@ -21,11 +20,8 @@ Every change is its own startup setting (Settings > Mod settings > Startup). Eac
 | Rare / legendary accumulator capacity | 5x / 10x | 3x / 6x |
 | Biolab quality reduces science use | On | Off |
 | Rare / legendary biolab science use | 60% / 25% | 98% / 95% |
-| Research cost multiplier | 0.1 | 1 |
 
-Science pack durability, mining drain, the 300% productivity cap, robot battery and recycler return are left as vanilla.
-
-The research cost multiplier stacks with the map's own technology price setting.
+Science pack durability, mining drain, the 300% productivity cap, robot battery, the recycler and research costs are left as vanilla.
 
 ## Install
 

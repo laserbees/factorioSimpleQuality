@@ -161,32 +161,6 @@ if base_quality > 0 then
 end
 
 -------------------------------------------------------------------------------
--- Recycler (return rate stays at vanilla 25%)
--------------------------------------------------------------------------------
-
--- Space Age locks the recycler behind Fulgora. Early recycler brings it back to
--- Nauvis right after quality modules and blue circuits.
-if get("early-recycler") then
-  local recycling = technologies["recycling"]
-  if recycling then
-    recycling.research_trigger = nil
-    recycling.prerequisites = { "quality-module", "processing-unit" }
-    recycling.unit = {
-      count = 500,
-      ingredients = {
-        { "automation-science-pack", 1 },
-        { "logistic-science-pack", 1 },
-        { "chemical-science-pack", 1 },
-      },
-      time = 30,
-    }
-  end
-  if data.raw.recipe.recycler then
-    data.raw.recipe.recycler.surface_conditions = nil
-  end
-end
-
--------------------------------------------------------------------------------
 -- Biolab
 -------------------------------------------------------------------------------
 
@@ -195,22 +169,4 @@ end
 -- biolab so higher quality biolabs use fewer science packs.
 if get("biolab-quality-drain") and data.raw.lab.biolab then
   data.raw.lab.biolab.uses_quality_drain_modifier = true
-end
-
--------------------------------------------------------------------------------
--- Research cost
--------------------------------------------------------------------------------
-
-local research_cost = get("research-cost-multiplier")
-if research_cost ~= 1 then
-  for _, tech in pairs(technologies) do
-    local unit = tech.unit
-    if unit then
-      if unit.count then
-        unit.count = math.max(1, math.floor(unit.count * research_cost + 0.5))
-      elseif unit.count_formula then
-        unit.count_formula = "(" .. unit.count_formula .. ")*" .. research_cost
-      end
-    end
-  end
 end
