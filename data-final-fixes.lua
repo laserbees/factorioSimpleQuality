@@ -146,6 +146,17 @@ for _, module in pairs(data.raw.module) do
   end
 end
 
+-- Speed modules carry a quality penalty (-1% / -1.5% / -2.5%), in a machine
+-- or through a beacon. Removing it from the module removes it in both places.
+if get("no-speed-module-quality-penalty") then
+  for _, module in pairs(data.raw.module) do
+    local effect = module.effect
+    if effect and module.category ~= "quality" and effect.quality and effect.quality < 0 then
+      effect.quality = nil
+    end
+  end
+end
+
 local base_quality = get("base-quality") / 100
 if base_quality > 0 then
   for _, type_name in ipairs({ "assembling-machine", "furnace" }) do

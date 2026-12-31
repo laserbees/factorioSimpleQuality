@@ -28,6 +28,7 @@ data:extend({
   double("quality-chance-multiplier", "b-a", 0.1, 20),
   int("tier-skip-chance", "b-b", 0, 100),
   bool("no-quality-speed-penalty", "b-c"),
+  bool("no-speed-module-quality-penalty", "b-c2"),
   double("base-quality", "b-d", 0, 10),
 
   -- What each tier gives

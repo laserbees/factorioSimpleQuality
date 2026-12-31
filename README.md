@@ -13,6 +13,7 @@ Every change is its own startup setting (Settings > Mod settings > Startup). Eac
 | Quality module chance multiplier | 10 (quality module 3 = 25%, four of them = 100%) | 1 |
 | Tier-skip chance | 0% (always exactly one tier up) | 10% |
 | Remove quality module speed penalty | On | Off (-5% each) |
+| Remove speed module quality penalty (in machines and beacons) | On | Off (-1% / -1.5% / -2.5%) |
 | Built-in quality chance for crafting machines | 0% | 0% |
 | Rare / legendary strength (crafting and lab speed, power output, health, ammo, speed/efficiency/quality modules) | 2x / 4x | 1.6x / 2.5x |
 | Rare / legendary productivity module strength | 2.5x / 5x (prod module 3 +25% / +50%) | 1.6x / 2.5x |

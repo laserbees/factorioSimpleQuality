@@ -12,6 +12,7 @@ config.defaults = {
   ["tier-skip-chance"] = 0,                -- always exactly one tier up
   ["base-quality"] = 0,
   ["no-quality-speed-penalty"] = true,
+  ["no-speed-module-quality-penalty"] = true,
   ["biolab-quality-drain"] = true,
   ["rare-strength"] = 2,
   ["legendary-strength"] = 4,
