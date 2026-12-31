@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+Date: 2026-12-31
+  Changes:
+    - Removed presets. Every change is now its own startup setting, with the default and vanilla value in its description.
+    - Removed lab, crafting, mining and hand crafting speed multipliers. Speed from an item's quality tier is unchanged.
+    - Removed the recycler return setting. The recycler always returns the vanilla 25%.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.0
 Date: 2026-12-31
   Features:

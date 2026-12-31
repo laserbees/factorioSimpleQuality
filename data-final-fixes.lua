@@ -2,30 +2,6 @@ local config = require("lib.config")
 local get = config.get
 
 -------------------------------------------------------------------------------
--- Helpers
--------------------------------------------------------------------------------
-
-local energy_prefixes = { k = 1e3, M = 1e6, G = 1e9, T = 1e12, P = 1e15, E = 1e18 }
-
--- Multiplies an energy string such as "150kW" and returns a new string.
-local function scale_energy(energy, factor)
-  if type(energy) ~= "string" or factor == 1 then return energy end
-  local number, prefix, unit = energy:match("^([%d%.eE%+%-]+)(%a?)([WJ])$")
-  if not number then return energy end
-  local value = tonumber(number) * (energy_prefixes[prefix] or 1) * factor
-  -- Plain decimal notation: the engine's energy parser does not take exponents.
-  local text = string.format("%.3f", value):gsub("0+$", ""):gsub("%.$", "")
-  return text .. unit
-end
-
-local function has_category(recipe, category)
-  for _, c in pairs(recipe.categories or {}) do
-    if c == category then return true end
-  end
-  return recipe.category == category
-end
-
--------------------------------------------------------------------------------
 -- Quality tiers
 -------------------------------------------------------------------------------
 
@@ -185,33 +161,8 @@ if base_quality > 0 then
 end
 
 -------------------------------------------------------------------------------
--- Recycler
+-- Recycler (return rate stays at vanilla 25%)
 -------------------------------------------------------------------------------
-
--- Vanilla recycling recipes return 25% of ingredients. Scale every generated
--- recycling recipe to the chosen return rate. Scrap is Fulgora's own resource
--- recipe, not a reverse recipe, so it is left alone.
-local recycle_factor = get("recycler-return") / 25
-if recycle_factor ~= 1 then
-  for name, recipe in pairs(data.raw.recipe) do
-    if name ~= "scrap-recycling" and has_category(recipe, "recycling") and recipe.results then
-      for _, result in ipairs(recipe.results) do
-        if result.type == "item" then
-          if result.independent_probability then
-            result.independent_probability = math.min(1, result.independent_probability * recycle_factor)
-          elseif result.probability then
-            result.probability = math.min(1, result.probability * recycle_factor)
-          elseif result.amount then
-            local total = (result.amount + (result.extra_count_fraction or 0)) * recycle_factor
-            result.amount = math.floor(total)
-            local fraction = total - result.amount
-            result.extra_count_fraction = fraction > 1e-9 and fraction or nil
-          end
-        end
-      end
-    end
-  end
-end
 
 -- Space Age locks the recycler behind Fulgora. Early recycler brings it back to
 -- Nauvis right after quality modules and blue circuits.
@@ -247,7 +198,7 @@ if get("biolab-quality-drain") and data.raw.lab.biolab then
 end
 
 -------------------------------------------------------------------------------
--- Progression
+-- Research cost
 -------------------------------------------------------------------------------
 
 local research_cost = get("research-cost-multiplier")
@@ -261,33 +212,5 @@ if research_cost ~= 1 then
         unit.count_formula = "(" .. unit.count_formula .. ")*" .. research_cost
       end
     end
-  end
-end
-
-local lab_speed = get("lab-speed-multiplier")
-if lab_speed ~= 1 then
-  for _, lab in pairs(data.raw.lab) do
-    lab.researching_speed = (lab.researching_speed or 1) * lab_speed
-    lab.energy_usage = scale_energy(lab.energy_usage, lab_speed)
-  end
-end
-
-local crafting_speed = get("crafting-speed-multiplier")
-if crafting_speed ~= 1 then
-  for _, type_name in ipairs({ "assembling-machine", "furnace" }) do
-    for _, machine in pairs(data.raw[type_name] or {}) do
-      if machine.crafting_speed then
-        machine.crafting_speed = machine.crafting_speed * crafting_speed
-        machine.energy_usage = scale_energy(machine.energy_usage, crafting_speed)
-      end
-    end
-  end
-end
-
-local mining_speed = get("mining-speed-multiplier")
-if mining_speed ~= 1 then
-  for _, drill in pairs(data.raw["mining-drill"]) do
-    drill.mining_speed = drill.mining_speed * mining_speed
-    drill.energy_usage = scale_energy(drill.energy_usage, mining_speed)
   end
 end
