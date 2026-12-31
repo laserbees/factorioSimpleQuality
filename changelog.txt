@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 2026-12-31
+  Features:
+    - Per-tier settings for rare and legendary: strength, productivity module strength, inserter speed and chest size, accumulator capacity, lab science use.
+    - Casual preset: quality module chance x10 (four quality module 3s = 100%), no tier skipping, rare 2x / legendary 4x strength, productivity module 3 +25% / +50%, inserters and chests 3x / 5x, accumulators 5x / 10x, lab science use 60% / 25%, research cost 0.1x.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
 Date: 2026-12-16
   Features:

@@ -65,11 +65,21 @@ for _, name in ipairs(chain) do
   end
 end
 
--- Legendary strength: default_multiplier drives speed, inventory, inserters,
--- module effects and the other bonuses that use it as their default.
-if qualities.legendary then
-  qualities.legendary.default_multiplier = get("legendary-strength")
+-- Per-tier strength. default_multiplier is the fallback for every bonus without
+-- its own field: crafting and lab speed, power output, health, ammo damage,
+-- spoil time and module strength. The explicit fields below override it.
+local function set_tier(name, prefix)
+  local q = qualities[name]
+  if not q or not kept[name] then return end
+  q.default_multiplier = get(prefix .. "-strength")
+  q.module_productivity_multiplier = get(prefix .. "-productivity-module")
+  q.inserter_speed_multiplier = get(prefix .. "-inserter-chest")
+  q.inventory_size_multiplier = get(prefix .. "-inserter-chest")
+  q.accumulator_capacity_multiplier = get(prefix .. "-accumulator")
+  q.science_pack_drain_multiplier = get(prefix .. "-science-drain")
 end
+set_tier("rare", "rare")
+set_tier("legendary", "legendary")
 
 -------------------------------------------------------------------------------
 -- Quality research
@@ -229,9 +239,9 @@ end
 -- Biolab
 -------------------------------------------------------------------------------
 
--- Each quality has a science_pack_drain_multiplier (rare 0.98, legendary 0.95),
--- but a lab only uses it when uses_quality_drain_modifier is set. Turn it on
--- for the biolab so higher quality biolabs use fewer science packs.
+-- Each quality has a science_pack_drain_multiplier (set per tier above), but a
+-- lab only uses it when uses_quality_drain_modifier is set. Turn it on for the
+-- biolab so higher quality biolabs use fewer science packs.
 if get("biolab-quality-drain") and data.raw.lab.biolab then
   data.raw.lab.biolab.uses_quality_drain_modifier = true
 end
